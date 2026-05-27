@@ -49,15 +49,16 @@ const formatDateTime = (dateValue, timeValue) => {
   return `${weekday}, ${day} ${monthName} ${year} at ${timeValue}`
 }
 
-const buildMailtoLink = (recipientEmail) => {
+const buildHotmailComposeLink = (recipientEmail) => {
   const details = [
     `Date and time: ${formatDateTime(state.date, state.time)}`,
     `Meal option: ${state.meal || 'Not selected'}`,
     `Pickup location: ${state.location || 'Not provided'}`
   ]
+  const to = encodeURIComponent(recipientEmail)
   const subject = encodeURIComponent('Date proposal details')
   const body = encodeURIComponent(`Hey Charline,\n\nHere are our date details:\n${details.join('\n')}\n\nSee you soon!`)
-  return `mailto:${encodeURIComponent(recipientEmail)}?cc=alexmarcjr21@gmail.com&subject=${subject}&body=${body}`
+  return `https://outlook.live.com/mail/0/deeplink/compose?to=${to}&subject=${subject}&body=${body}`
 }
 
 const getBounds = () => {
@@ -198,7 +199,7 @@ const renderStepFour = () => {
   sendButton.addEventListener('click', () => {
     const recipient = emailInput.value.trim()
     if (!recipient) return
-    window.location.href = buildMailtoLink(recipient)
+    window.location.href = buildHotmailComposeLink(recipient)
   })
 
   activeNoBtn = null
